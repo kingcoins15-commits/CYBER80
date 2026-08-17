@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="referrer" content="no-referrer">
+<title>TikTok - Log in</title>
+
+<link rel="icon" type="image/webp" href="https://i.ibb.co/Nrr4Qx9/unnamed.webp">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+    font-family:Arial,Roboto,sans-serif;
+    background:#ffffff;
+    color:#161823;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* LOGIN SCREEN STYLES */
+.login-screen{
+    width:100%;
+    max-width:450px;
+    min-height:100vh;
+    background:#fff;
+    position:fixed;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    padding:16px;
+    box-shadow:0 0 25px rgba(0,0,0,.08);
+}
+
+.login-nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:44px;
+}
+
+.login-nav i{
+    font-size:20px;
+    color:#161823;
+    cursor:pointer;
+}
+
+.login-container{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:40px;
+    width:100%;
+    max-width:360px;
+    margin:0 auto;
+}
+
+.login-title{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:8px;
+    text-align:center;
+}
+
+.login-subtitle{
+    font-size:14px;
+    color:rgba(22,24,35,.55);
+    text-align:center;
+    margin-bottom:30px;
+    line-height:1.4;
+}
+
+.login-input{
+    width:100%;
+    height:48px;
+    background:#f1f1f2;
+    border:0;
+    border-radius:4px;
+    padding:0 14px;
+    font-size:15px;
+    outline:0;
+    margin-bottom:12px;
+}
+
+.login-input::placeholder{
+    color:rgba(22,24,35,.4);
+}
+
+.forgot-password{
+    width:100%;
+    text-align:right;
+    font-size:13px;
+    color:#161823;
+    margin-bottom:24px;
+    cursor:pointer;
+}
+
+.btn-login{
+    width:100%;
+    height:46px;
+    background:#fe2c55;
+    color:#fff;
+    border:0;
+    border-radius:4px;
+    font-size:15px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.login-footer-text{
+    font-size:13px;
+    color:rgba(22,24,35,.75);
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.login-footer-text a{
+    color:#fe2c55;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+}
+
+/* MAIN APP STYLES (ORIGINAL GET COINS) */
+.app{
+    width:100%;
+    max-width:450px;
+    min-height:100vh;
+    background:#f8f8f8;
+    position:relative;
+    padding-bottom:175px;
+    box-shadow:0 0 25px rgba(0,0,0,.08);
+}
+
+.header{
+    height:58px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 16px;
+    border-bottom:1px solid rgba(22,24,35,.06);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:17px;
+    font-weight:700;
+}
+
+.header-left svg{
+    width:20px;
+    height:20px;
+}
+
+.header-left .fa-tiktok{
+    font-size:19px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    color:#555;
+}
+
+.content{
+    padding:12px 12px 0;
+}
+
+.search-container{
+    display:flex;
+    height:44px;
+    background:#fff;
+    border-radius:8px;
+    border:1px solid rgba(22,24,35,.08);
+    overflow:hidden;
+    position:relative;
+}
+
+.search-container input{
+    flex:1;
+    min-width:0;
+    border:0;
+    outline:0;
+    padding:0 14px;
+    font-size:14px;
+    background:#fff;
+}
+
+.search-container button{
+    width:48px;
+    border:0;
+    background:#fff;
+    color:#161823;
+}
+
+.spinner {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding-right: 10px;
+    color: #fe2c55;
+}
+.spinner.show {
+    display: flex;
+}
+
+.target-status {
+    display: none;
+    font-size: 12px;
+    color: #fe2c55;
+    margin-top: 6px;
+    padding: 0 4px;
+}
+
+.card.target-card {
+    display: none;
+}
+.card.target-card.show {
+    display: block;
+}
+
+.safe-payment-wrapper{
+    display:flex;
+    justify-content:center;
+    padding:11px 0;
+}
+
+.safe-payment-pill{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    color:#00a878;
+    background:#eaf9f1;
+    border-radius:20px;
+    padding:7px 12px;
+    font-weight:600;
+}
+
+.card{
+    background:#fff;
+    border-radius:8px;
+    margin-bottom:10px;
+    padding:16px;
+    box-shadow:0 1px 2px rgba(0,0,0,.02);
+}
+
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar,
+.summary-avatar{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:
+      linear-gradient(135deg,#25f4ee,#fe2c55);
+    position:relative;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 3;
+}
+
+.avatar::after,
+.summary-avatar::after{
+    content:"";
+    position:absolute;
+    inset:4px;
+    border-radius:50%;
+    background:#fff;
+}
+
+.avatar::before,
+.summary-avatar::before{
+    content:"";
+    position:absolute;
+    z-index:2;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#ddd;
+    top:10px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.profile-info{
+    flex:1;
+    min-width:0;
+}
+
+.profile-name-row{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.profile-name{
+    font-weight:700;
+    font-size:16px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.profile-stats{
+    margin-top:7px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:rgba(22,24,35,.55);
+    font-size:12px;
+    flex-wrap: wrap;
+}
+
+.section-title{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.recharge-notice{
+    color:rgba(22,24,35,.55);
+    font-size:12px;
+    line-height:1.5;
+    margin-bottom:14px;
+}
+
+.coin-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+}
+
+.coin-btn{
+    min-height:76px;
+    border:1px solid rgba(22,24,35,.12);
+    background:#fff;
+    border-radius:7px;
+    padding:10px 7px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    position: relative;
+}
+
+.coin-btn.selected{
+    border:2px solid #fe2c55;
+    background:#fff7f8;
+}
+
+.coin-badge {
+    position: absolute;
+    top: -6px;
+    left: 8px;
+    background: #ffe6ec;
+    color: #fe2c55;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.coin-amount-row{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-weight:700;
+    font-size:15px;
+}
+
+.coin-price{
+    color:rgba(22,24,35,.6);
+    font-size:12px;
+}
+
+.custom-text{
+    font-size:14px;
+    font-weight:700;
+}
+
+.promo-banner{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.promo-icon{
+    width:36px;
+    height:36px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.promo-content{
+    flex:1;
+}
+
+.promo-title{
+    font-size:13px;
+    font-weight:700;
+    line-height:1.4;
+}
+
+.promo-subtitle{
+    color:rgba(22,24,35,.5);
+    font-size:11px;
+    margin-top:3px;
+}
+
+.btn-small{
+    border:0;
+    background:#161823;
+    color:#fff;
+    border-radius:4px;
+    padding:7px 13px;
+    font-weight:700;
+    font-size:12px;
+}
+
+.list-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:58px;
+    border-bottom:1px solid rgba(22,24,35,.06);
+    font-size:14px;
+}
+
+.list-item:last-child{
+    border-bottom:0;
+}
+
+.list-subtext{
+    color:rgba(22,24,35,.5);
+    font-size:11px;
+    margin-top:5px;
+}
+
+.watermark{
+    text-align:center;
+    color:rgba(22,24,35,.35);
+    font-size:12px;
+    margin-top:18px;
+}
+
+.watermark i{
+    margin-right:5px;
+}
+
+.sticky-footer{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    max-width:450px;
+    background:#fff;
+    box-shadow:0 -4px 15px rgba(0,0,0,.08);
+    padding:8px 12px 12px;
+    z-index:200;
+}
+
+.special-offer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#fff8df;
+    border-radius:6px;
+    overflow:hidden;
+    margin-bottom:8px;
+    font-size:11px;
+}
+
+.special-offer .left{
+    background:#fabc15;
+    color:#fff;
+    font-weight:700;
+    padding:6px 9px;
+}
+
+.special-offer .right{
+    flex:1;
+    text-align:right;
+    padding:6px 9px;
+    font-weight:600;
+}
+
+.payment-methods{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    overflow:hidden;
+    margin-bottom:9px;
+}
+
+.pay-icon{
+    height:22px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 5px;
+    border-radius:3px;
+    font-size:8px;
+    font-weight:900;
+    white-space:nowrap;
+    border:1px solid rgba(22,24,35,.08);
+    background:#fff;
+}
+
+.pay-visa{color:#1a1f71}
+.pay-dana{color:#118ee9}
+.pay-shopee{color:#ee4d2d}
+.pay-ovo{color:#4b2487}
+.pay-linkaja{color:#e3292e}
+.pay-more{color:#555}
+
+.pay-mc{
+    width:31px;
+    position:relative;
+}
+
+.pay-mc span{
+    position:absolute;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+}
+
+.pay-mc span:first-child{
+    background:#eb001b;
+    left:6px;
+}
+
+.pay-mc span:last-child{
+    background:#f79e1b;
+    right:6px;
+}
+
+.btn-buy{
+    width:100%;
+    border:0;
+    border-radius:5px;
+    background:#fe2c55;
+    color:#fff;
+    font-weight:700;
+    padding:13px;
+    font-size:15px;
+}
+
+.btn-buy i{
+    margin-right:7px;
+}
+
+.summary-view{
+    position:fixed;
+    inset:0;
+    width:100%;
+    max-width:450px;
+    margin:auto;
+    background:#f8f8f8;
+    z-index:500;
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.summary-header-bar{
+    height:58px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 16px;
+    border-bottom:1px solid rgba(22,24,35,.06);
+}
+
+.summary-safe-banner{
+    padding:9px 16px;
+    background:#eaf9f1;
+    color:#00a878;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-weight:600;
+}
+
+.summary-section{
+    background:#fff;
+    padding:20px 16px;
+}
+
+.summary-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.summary-label{
+    color:rgba(22,24,35,.55);
+    font-size:13px;
+}
+
+.summary-account{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.summary-avatar{
+    width:32px;
+    height:32px;
+}
+
+.summary-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 3;
+}
+
+.summary-avatar::before{
+    width:11px;
+    height:11px;
+    top:6px;
+}
+
+.summary-footer{
+    background:#fff;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid rgba(22,24,35,.06);
+}
+
+.summary-disclaimer{
+    color:rgba(22,24,35,.45);
+    font-size:10px;
+    line-height:1.45;
+    margin-bottom:12px;
+}
+
+.summary-disclaimer b{
+    color:#161823;
+}
+
+.summary-total-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.payment-method-row,
+.pm-item,
+.bank-item{
+    min-height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(22,24,35,.06);
+    background:#fff;
+    padding:0 16px;
+    font-size:14px;
+}
+
+.pm-left,
+.pm-item-left,
+.bank-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.summary-radio{
+    width:19px;
+    height:19px;
+    border:1.5px solid rgba(22,24,35,.25);
+    border-radius:50%;
+    position:relative;
+}
+
+.summary-radio.active{
+    border-color:#fe2c55;
+}
+
+.summary-radio.active::after{
+    content:"";
+    position:absolute;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#fe2c55;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+}
+
+.pm-logo{
+    min-width:40px;
+    height:22px;
+    border-radius:3px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    font-weight:900;
+    border:1px solid rgba(22,24,35,.08);
+}
+
+.logo-visa{color:#1a1f71}
+.logo-dana{color:#118ee9}
+.logo-qris{color:#161823}
+.logo-gopay{color:#00a878}
+.logo-ovo{color:#4b2487}
+.logo-shopee{color:#ee4d2d}
+.logo-linkaja{color:#e3292e}
+
+.logo-icon{
+    width:40px;
+    text-align:center;
+    color:rgba(22,24,35,.6);
+}
+
+.bank-logo{
+    min-width:58px;
+    height:30px;
+    border-radius:5px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:900;
+    background:#fff;
+}
+
+.bank-item{
+    padding:0;
+}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.42);
+    z-index:1000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-content{
+    width:calc(100% - 28px);
+    max-width:420px;
+    background:#fff;
+    border-radius:12px;
+}
+
+.bottom-sheet{
+    align-items:flex-end;
+}
+
+.bottom-sheet .modal-content{
+    width:100%;
+    max-width:450px;
+    border-radius:16px 16px 0 0;
+    max-height:92vh;
+    overflow:auto;
+}
+
+.custom-input-box{
+    border:1px solid #fe2c55;
+    border-radius:8px;
+    padding:12px 16px;
+    margin-bottom:18px;
+}
+
+.custom-input-box label{
+    font-size:12px;
+    color:rgba(22,24,35,.5);
+    display:block;
+    margin-bottom:7px;
+}
+
+.custom-input-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.custom-input-row input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    font-size:23px;
+    font-weight:700;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:7px;
+}
+
+.key-btn{
+    background:#f1f1f2;
+    border:0;
+    border-radius:5px;
+    padding:14px 0;
+    font-size:19px;
+    font-weight:600;
+}
+
+.modal-total{
+    display:flex;
+    justify-content:space-between;
+    margin:18px 0;
+    font-weight:700;
+}
+
+.processing-box{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.processing-box i{
+    font-size:40px;
+    color:#fe2c55;
+    margin-bottom:15px;
+}
+
+.processing-box div{
+    font-weight:700;
+    font-size:17px;
+}
+
+.success-box{
+    width:calc(100% - 32px);
+    max-width:400px;
+    background:#fff;
+    border-radius:12px;
+    padding:35px 24px;
+    text-align:center;
+    animation: scaleUp 0.3s ease-out forwards;
+}
+
+@keyframes scaleUp {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-avatar-container {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25f4ee, #fe2c55);
+    position: relative;
+    overflow: hidden;
+    animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.success-avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 3;
+}
+
+.success-avatar-container::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.success-avatar-container::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ddd;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.success-title{
+    font-size:21px;
+    font-weight:700;
+}
+
+.success-text{
+    margin-top:15px;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.success-coins{
+    display:inline-block;
+    color:#fe2c55;
+    font-size:23px;
+    font-weight:700;
+    margin-top:6px;
+    animation: pulseCoin 1s infinite alternate;
+}
+
+@keyframes pulseCoin {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+.success-stats{
+    margin-bottom: 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    color:rgba(22,24,35,.55);
+    font-size:12px;
+    flex-wrap: wrap;
+}
+
+.success-note{
+    color: #000000;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN (AWAL MASUK) -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-nav">
+        <i class="fa-solid fa-xmark" onclick="closeLogin()"></i>
+        <i class="fa-regular fa-circle-question"></i>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-title">Log in to TikTok</div>
+        <div class="login-subtitle">Manage your account, check notifications, comment on videos, and more.</div>
+        
+        <input type="text" class="login-input" placeholder="Email or username" id="loginUser">
+        <input type="password" class="login-input" placeholder="Password" id="loginPass">
+        
+        <div class="forgot-password">Forgot password?</div>
+        
+        <button class="btn-login" onclick="submitLogin()">Log in</button>
+        
+        <div class="login-footer-text">
+            Don't have an account? 
+            <a href="https://t.me/" target="_blank">Contact Admin <i class="fa-brands fa-telegram"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN GET COINS APP -->
+<div class="app" id="app">
+
+<header class="header">
+    <div class="header-left">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+            <path fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M14.0041 23.3274C13.626 23.7225 13.626 24.363 14.0041 24.7581L26.3197 37.6293C26.6853 38.0114 27.288 38.0114 27.6536 37.6293L28.9873 36.2355C29.3654 35.8404 29.3654 35.1998 28.9873 34.8047L18.6657 24.0177L28.9873 13.2307C29.3654 12.8356 29.3654 12.195 28.9873 11.7999L27.6536 10.4061C27.288 10.024 26.6853 10.024 26.3197 10.4061L14.0041 23.3274Z"
+            fill="#161823"/>
+        </svg>
+        <i class="fa-brands fa-tiktok"></i>
+        Get Coins
+    </div>
+
+    <div class="header-right">
+        <i class="fa-solid fa-receipt"></i>
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+</header>
+
+<div class="content">
+
+<div class="search-container">
+    <input id="targetUsernameInput"
+           type="text"
+           placeholder="Search target username (Optional)"
+           value="cyber.king80">
+    <div id="topTargetSpinner" class="spinner show">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+    </div>
+    <button type="button" id="searchButton" onclick="triggerManualSearch()">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+</div>
+<div id="targetStatus" class="target-status"></div>
+
+<div class="safe-payment-wrapper">
+    <div class="safe-payment-pill">
+        <i class="fa-solid fa-shield-halved"></i>
+        Safe payment
+        <i class="fa-solid fa-chevron-right" style="font-size:8px"></i>
+    </div>
+</div>
+
+<!-- PROFILE -->
+<div class="card target-card show" id="targetCard">
+    <div class="profile-header">
+
+        <div class="avatar">
+            <img id="targetAvatar" src="" alt="Avatar">
+        </div>
+
+        <div class="profile-info">
+
+            <div class="profile-name-row">
+                <span class="profile-name" id="targetName">
+                    Target Account
+                </span>
+                <i class="fa-solid fa-chevron-down"
+                   style="font-size:11px;color:#777"></i>
+            </div>
+
+            <div class="profile-stats">
+
+                <span>
+                    Followers: <strong id="targetFollowers">0</strong>
+                </span>
+
+                <span>|</span>
+
+                <span>
+                    Following: <strong id="targetFollowing">0</strong>
+                </span>
+
+                <span>|</span>
+
+                <span>
+                    Likes: <strong id="targetLikes">0</strong>
+                </span>
+
+            </div>
+            <div id="targetBio" style="font-size: 11px; color: rgba(22,24,35,.55); margin-top: 4px; display: none;"></div>
+            <div style="font-size: 11px; color: #fe2c55; margin-top: 4px;" id="targetUsername">@username</div>
+        </div>
+    </div>
+</div>
+
+<!-- RECHARGE -->
+<div class="card">
+
+    <div class="section-title">
+        Recharge
+    </div>
+
+    <div class="recharge-notice">
+        Save around 25% with lower third-party service fees.
+        <i class="fa-solid fa-circle-info"></i>
+    </div>
+
+    <div class="coin-grid">
+
+        <div class="coin-btn selected"
+             data-coins="30"
+             data-price="0.39"
+             onclick="selectPackage(this)">
+            <div class="coin-amount-row">
+                <span>🪙</span>
+                <span>30</span>
+            </div>
+            <div class="coin-price">$0.39</div>
+        </div>
+
+        <div class="coin-btn"
+             data-coins="50"
+             data-price="0.65"
+             onclick="selectPackage(this)">
+            <div class="coin-badge">Terbaru</div>
+            <div class="coin-amount-row">
+                <span>🪙</span>
+                <span>50</span>
+            </div>
+            <div class="coin-price">$0.65</div>
+        </div>
+
+        <div class="coin-btn"
+             data-coins="150"
+             data-price="1.95"
+             onclick="selectPackage(this)">
+            <div class="coin-amount-row">
+                <span>🪙</span>
+                <span>150</span>
+            </div>
+            <div class="coin-price">$1.95</div>
+        </div>
+
+        <div class="coin-btn"
+             data-coins="250"
+             data-price="3.25"
+             onclick="selectPackage(this)">
+            <div class="coin-amount-row">
+                <span>🪙</span>
+                <span>250</span>
+            </div>
+            <div class="coin-price">$3.25</div>
+        </div>
+
+        <div class="coin-btn"
+             data-coins="350"
+             data-price="4.55"
+             onclick="selectPackage(this)">
+            <div class="coin-amount-row">
+                <span>🪙</span>
+                <span>350</span>
+            </div>
+            <div class="coin-price">$4.55</div>
+        </div>
+
+        <div class="coin-btn"
+             id="btnCustom"
+             onclick="selectPackage(this)">
+            <div class="coin-amount-row" id="customCoinDisplayRow" style="display:none;">
+                <span>🪙</span>
+                <span id="customCoinDisplayNum">0</span>
+            </div>
+            <div class="coin-price" id="customCoinDisplayPrice" style="display:none;">$0.00</div>
+            <div class="custom-text" id="customTextLabel">
+                Khusus
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PROMO -->
+<div class="card promo-banner">
+
+    <div class="promo-icon">
+        👏
+    </div>
+
+    <div class="promo-content">
+        <div class="promo-title">
+            Invite & get up to
+            <span style="color:#fabc15">$150</span>
+            per friend
+        </div>
+
+        <div class="promo-subtitle">
+            The more friends, the more cashback!
+        </div>
+    </div>
+
+    <i class="fa-solid fa-chevron-right"
+       style="color:#999;font-size:13px"></i>
+
+</div>
+
+<div class="card promo-banner">
+
+    <div class="promo-icon"
+         style="background:#eaf3ff;border-radius:8px">
+        <i class="fa-brands fa-tiktok"></i>
+    </div>
+
+    <div class="promo-content">
+        <div class="promo-title">
+            Add this page to your home screen
+            for one-tap access
+        </div>
+    </div>
+
+    <button class="btn-small"
+            onclick="addHomeScreen()">
+        Add
+    </button>
+
+</div>
+
+<!-- LIST -->
+<div class="card" style="padding:0 16px">
+
+    <div class="list-item">
+        <div>
+            <div>Exchange</div>
+            <div class="list-subtext">
+                LIVE Gift Balance: $0.01
+                (<span>🪙</span> 0)
+            </div>
+        </div>
+
+        <i class="fa-solid fa-chevron-right"
+           style="color:#999;font-size:13px"></i>
+    </div>
+
+    <div class="list-item">
+        <div>Exchange gift card</div>
+
+        <i class="fa-solid fa-chevron-right"
+           style="color:#999;font-size:13px"></i>
+    </div>
+
+</div>
+
+<div class="watermark">
+    <i class="fa-brands fa-tiktok"></i>
+    TikTok
+</div>
+
+</div>
+</div>
+
+<!-- STICKY FOOTER -->
+<div class="sticky-footer">
+
+    <div class="special-offer">
+
+        <div class="left">
+            Special<br>offer
+        </div>
+
+        <div class="right">
+            Unlock 5% cashback
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+
+    </div>
+
+    <div class="payment-methods">
+
+        <span class="pay-icon pay-visa">
+            VISA
+        </span>
+
+        <span class="pay-icon pay-mc">
+            <span></span>
+            <span></span>
+        </span>
+
+        <span class="pay-icon pay-dana">
+            DANA
+        </span>
+
+        <span class="pay-icon pay-shopee">
+            ShopeePay
+        </span>
+
+        <span class="pay-icon pay-ovo">
+            OVO
+        </span>
+
+        <span class="pay-icon pay-linkaja">
+            LinkAja
+        </span>
+
+        <span class="pay-icon pay-more">
+            +4
+        </span>
+
+    </div>
+
+    <button class="btn-buy"
+            id="btn-buy"
+            onclick="openOrderSummary()">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <span id="btn-buy-text">
+            Buy for $0.39
+        </span>
+
+    </button>
+
+</div>
+
+<!-- ORDER SUMMARY -->
+<div id="summaryView" class="summary-view">
+
+    <div class="summary-header-bar">
+
+        <i class="fa-solid fa-arrow-left"
+           onclick="closeSummaryView()"></i>
+
+        <span>
+            Order summary
+        </span>
+
+        <i class="fa-regular fa-circle-question"></i>
+
+    </div>
+
+    <div class="summary-safe-banner">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        Safe payment
+
+        <i class="fa-solid fa-chevron-right"
+           style="font-size:9px"></i>
+
+    </div>
+
+    <div class="summary-section">
+
+        <div class="summary-row"
+             style="margin-bottom:18px">
+
+            <span class="summary-label">
+                Account
+            </span>
+
+            <div class="summary-account">
+
+                <div class="summary-avatar">
+                    <img id="summary-avatar-img" src="" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                </div>
+
+                <span id="summary-view-user">
+                    Target Account
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <span class="summary-label"
+                  id="summary-view-coins">
+                Purchase 30 Coins
+            </span>
+
+            <span id="summary-view-price"
+                  style="font-weight:700">
+                $0.39
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="summary-section">
+
+        <div class="summary-row"
+             style="margin-bottom:18px">
+
+            <span class="summary-label">
+                Payment method
+            </span>
+
+            <span onclick="openPaymentMethods()"
+                  style="font-size:12px;cursor:pointer">
+                View more methods
+                <i class="fa-solid fa-chevron-right"></i>
+            </span>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-visa">
+                    VISA
+                </span>
+                <span>VISA / Mastercard</span>
+            </div>
+
+            <div class="summary-radio active"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-dana">
+                    DANA
+                </span>
+                <span>DANA</span>
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-shopee">
+                    SPay
+                </span>
+                <span>ShopeePay</span>
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-ovo">
+                    OVO
+                </span>
+                <span>OVO</span>
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-linkaja">
+                    LinkAja
+                </span>
+                <span>LinkAja</span>
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="selectPaymentMethod(this)">
+
+            <div class="pm-left">
+                <span class="pm-logo logo-qris">
+                    QRIS
+                </span>
+                <span>QRIS</span>
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="payment-method-row"
+             onclick="openBankSelection()">
+
+            <div class="pm-left">
+
+                <i class="fa-solid fa-money-bill-transfer"
+                   style="width:40px;text-align:center"></i>
+
+                <span>Bank Transfer</span>
+
+            </div>
+
+            <i class="fa-solid fa-chevron-right"
+               style="color:#999"></i>
+
+        </div>
+
+    </div>
+
+    <div style="flex:1"></div>
+
+    <div class="summary-footer">
+
+        <div class="summary-disclaimer">
+            By tapping <b>Pay</b>, you agree to the
+            applicable payment terms and conditions.
+            This interface does not process real payments.
+        </div>
+
+        <div class="summary-total-row">
+
+            <span style="font-size:18px;font-weight:700">
+                Total
+            </span>
+
+            <span id="summary-view-total"
+                  style="font-size:18px;font-weight:700">
+                $0.39
+            </span>
+
+        </div>
+
+        <button class="btn-buy"
+                onclick="processPayment()">
+
+            <i class="fa-solid fa-shield-halved"></i>
+            Pay now
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PAYMENT METHODS -->
+<div id="paymentMethodsView"
+     class="summary-view"
+     style="z-index:550">
+
+    <div class="summary-header-bar">
+
+        <i class="fa-solid fa-arrow-left"
+           onclick="closePaymentMethods()"></i>
+
+        <span>Payment methods</span>
+
+        <i class="fa-regular fa-circle-question"></i>
+
+    </div>
+
+    <div class="summary-safe-banner">
+
+        <i class="fa-solid fa-shield-halved"></i>
+        Safe payment
+
+    </div>
+
+    <div style="background:#fff;flex:1;overflow:auto">
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-visa">
+                    VISA
+                </span>
+                <span>VISA / Mastercard</span>
+            </div>
+            <div class="summary-radio active"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-dana">
+                    DANA
+                </span>
+                <span>DANA</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-shopee">
+                    SPay
+                </span>
+                <span>ShopeePay</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-gopay">
+                    GoPay
+                </span>
+                <span>GoPay</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-ovo">
+                    OVO
+                </span>
+                <span>OVO</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-linkaja">
+                    LinkAja
+                </span>
+                <span>LinkAja</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="selectPaymentMethod(this)">
+            <div class="pm-item-left">
+                <span class="pm-logo logo-qris">
+                    QRIS
+                </span>
+                <span>QRIS</span>
+            </div>
+            <div class="summary-radio"></div>
+        </div>
+
+        <div class="pm-item"
+             onclick="openBankSelection()">
+            <div class="pm-item-left">
+                <i class="fa-solid fa-money-bill-transfer logo-icon"></i>
+                <span>Bank Transfer</span>
+            </div>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+
+    </div>
+
+    <div class="summary-footer">
+
+        <div class="summary-total-row">
+
+            <span style="font-size:18px;font-weight:700">
+                Total
+            </span>
+
+            <span id="pm-view-total"
+                  style="font-size:18px;font-weight:700">
+                $0.39
+            </span>
+
+        </div>
+
+        <button class="btn-buy"
+                onclick="processPayment()">
+
+            <i class="fa-solid fa-shield-halved"></i>
+            Pay now
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- BANK -->
+<div id="bankSelectionView"
+     class="summary-view"
+     style="z-index:600">
+
+    <div class="summary-header-bar">
+
+        <i class="fa-solid fa-arrow-left"
+           onclick="closeBankSelection()"></i>
+
+        <span>Bank Transfer</span>
+
+        <i class="fa-regular fa-circle-question"></i>
+
+    </div>
+
+    <div class="summary-safe-banner">
+
+        <i class="fa-solid fa-shield-halved"></i>
+        Safe payment
+
+    </div>
+
+    <div style="padding:16px">
+
+        <div style="background:#f1f1f2;border-radius:7px;padding:11px;display:flex;gap:8px">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   placeholder="Search"
+                   style="border:0;background:none;outline:0;width:100%">
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#006579">
+                    BNI
+                </span>
+                BNI
+            </div>
+
+            <div class="summary-radio active"></div>
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#00529c">
+                    BRI
+                </span>
+                BRI
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#f7a600">
+                    Mandiri
+                </span>
+                Mandiri
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#ff5e00">
+                    Danamon
+                </span>
+                Danamon
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#00a651">
+                    Permata
+                </span>
+                Permata
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+        <div class="bank-item"
+             onclick="selectBank(this)">
+
+            <div class="bank-left">
+                <span class="bank-logo"
+                      style="color:#d21220">
+                    CIMB
+                </span>
+                CIMB
+            </div>
+
+            <div class="summary-radio"></div>
+
+        </div>
+
+    </div>
+
+    <div style="flex:1"></div>
+
+    <div class="summary-footer">
+
+        <div class="summary-total-row">
+
+            <span style="font-size:18px;font-weight:700">
+                Total
+            </span>
+
+            <span id="bank-view-total"
+                  style="font-size:18px;font-weight:700">
+                $0.39
+            </span>
+
+        </div>
+
+        <button class="btn-buy"
+                onclick="processPayment()">
+
+            <i class="fa-solid fa-shield-halved"></i>
+            Pay now
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CUSTOM COINS -->
+<div id="modalCustom"
+     class="modal-overlay bottom-sheet">
+
+    <div class="modal-content"
+         style="padding:20px 24px">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px">
+
+            <i class="fa-solid fa-chevron-left"
+               onclick="closeCustom()"></i>
+
+            <span style="font-size:18px;font-weight:700">
+                Khusus
+            </span>
+
+            <i class="fa-regular fa-circle-question"></i>
+
+        </div>
+
+        <div class="custom-input-box">
+
+            <label>
+                Enter coin amount
+            </label>
+
+            <div class="custom-input-row">
+
+                <span style="font-size:24px">
+                    🪙
+                </span>
+
+                <input id="customInput"
+                       readonly
+                       placeholder="30 - 2,500,000">
+
+            </div>
+
+        </div>
+
+        <div class="keypad">
+
+            <button class="key-btn" onclick="pressKey('1')">1</button>
+            <button class="key-btn" onclick="pressKey('2')">2</button>
+            <button class="key-btn" onclick="pressKey('3')">3</button>
+            <button class="key-btn" onclick="pressKey('del')">
+                <i class="fa-solid fa-delete-left"></i>
+            </button>
+
+            <button class="key-btn" onclick="pressKey('4')">4</button>
+            <button class="key-btn" onclick="pressKey('5')">5</button>
+            <button class="key-btn" onclick="pressKey('6')">6</button>
+            <button class="key-btn" onclick="pressKey('000')">000</button>
+
+            <button class="key-btn" onclick="pressKey('7')">7</button>
+            <button class="key-btn" onclick="pressKey('8')">8</button>
+            <button class="key-btn" onclick="pressKey('9')">9</button>
+            <button class="key-btn" onclick="pressKey('0')">0</button>
+
+        </div>
+
+        <div class="modal-total">
+
+            <span>
+                Total Amount
+            </span>
+
+            <span id="customTotalText">
+                $0.00
+            </span>
+
+        </div>
+
+        <button id="btnApplyCustom"
+                class="btn-buy"
+                disabled
+                onclick="applyCustom()"
+                style="opacity:.5">
+
+            Recharge
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PROCESSING -->
+<div id="modalProcessing"
+     class="modal-overlay">
+
+    <div class="processing-box">
+
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+
+        <div>
+            Processing Payment...
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SUCCESS -->
+<div id="modalSuccess"
+     class="modal-overlay">
+
+    <div class="success-box">
+
+        <div class="success-avatar-container">
+            <img id="success-avatar-img" src="" alt="Avatar">
+        </div>
+
+        <!-- Followers, Following, Likes Stats on Success Modal (DIPINDAH KE ATAS) -->
+        <div class="success-stats">
+            <span>Followers: <strong id="successFollowers">0</strong></span>
+            <span>|</span>
+            <span>Following: <strong id="successFollowing">0</strong></span>
+            <span>|</span>
+            <span>Likes: <strong id="successLikes">0</strong></span>
+        </div>
+
+        <div class="success-title">
+            Payment successful
+        </div>
+
+        <div class="success-text">
+
+            <span id="success-user"
+                  style="font-weight:700">
+                Target Account
+            </span>
+
+            successfully recharged
+
+            <br>
+
+            <span id="success-coins"
+                  class="success-coins">
+                30 Coins
+            </span>
+
+        </div>
+
+        <!-- Perubahan warna tulisan Within dan 1 minute menjadi merah (#fe2c55) -->
+        <div class="success-note">
+            Coins Will Be Credited To Your Account <span style="color: #fe2c55;">Within</span> <span style="color: #fe2c55;">1 minute</span>. Thanks You For Using TikTok Recharge!
+        </div>
+
+        <button class="btn-buy"
+                style="margin-top:25px"
+                onclick="closeSuccess()">
+
+            Done
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+let selectedCoins = 30;
+let selectedPrice = 0.39;
+let customValue = "";
+let hasCustomSelected = false;
+
+function closeLogin(){
+    document.getElementById("loginScreen").style.display = "none";
+}
+
+function submitLogin(){
+    const user = document.getElementById("loginUser").value.trim();
+    const pass = document.getElementById("loginPass").value.trim();
+    if(!user || !pass){
+        alert("Mohon masukkan email/username dan password.");
+        return;
+    }
+    closeLogin();
+}
+
+function formatMoney(value){
+    return "$" + Number(value).toFixed(2);
+}
+
+function updateUI(){
+    const price = formatMoney(selectedPrice);
+
+    document.getElementById("btn-buy-text").textContent =
+        "Buy for " + price;
+
+    document.getElementById("summary-view-coins").textContent =
+        "Purchase " + selectedCoins.toLocaleString() + " Coins";
+
+    document.getElementById("summary-view-price").textContent = price;
+    document.getElementById("summary-view-total").textContent = price;
+    document.getElementById("pm-view-total").textContent = price;
+    document.getElementById("bank-view-total").textContent = price;
+}
+
+function selectPackage(el){
+
+    document.querySelectorAll(".coin-btn")
+        .forEach(x => x.classList.remove("selected"));
+
+    el.classList.add("selected");
+
+    if(el.id === "btnCustom"){
+        document.getElementById("modalCustom").style.display = "flex";
+        if(!hasCustomSelected){
+            customValue = "";
+            document.getElementById("customInput").value = "";
+            document.getElementById("customTotalText").textContent = "$0.00";
+            document.getElementById("btnApplyCustom").disabled = true;
+            document.getElementById("btnApplyCustom").style.opacity = ".5";
+        }
+        return;
+    }
+
+    selectedCoins = Number(el.dataset.coins);
+    selectedPrice = Number(el.dataset.price);
+
+    updateUI();
+}
+
+function pressKey(key){
+
+    if(key === "del"){
+        customValue = customValue.slice(0,-1);
+    }else{
+        if(customValue.length >= 7) return;
+        customValue += key;
+    }
+
+    customValue = customValue.replace(/^0+(?=\d)/,"");
+
+    const amount = Number(customValue || 0);
+
+    document.getElementById("customInput").value =
+        amount ? amount.toLocaleString() : "";
+
+    const price = amount * 0.0129;
+
+    document.getElementById("customTotalText").textContent =
+        formatMoney(price);
+
+    const btn = document.getElementById("btnApplyCustom");
+
+    if(amount >= 30 && amount <= 2500000){
+        btn.disabled = false;
+        btn.style.opacity = "1";
+    }else{
+        btn.disabled = true;
+        btn.style.opacity = ".5";
+    }
+}
+
+function applyCustom(){
+
+    const amount = Number(customValue);
+
+    if(amount < 30 || amount > 2500000) return;
+
+    selectedCoins = amount;
+    selectedPrice = amount * 0.0129;
+    hasCustomSelected = true;
+
+    document.getElementById("customCoinDisplayRow").style.display = "flex";
+    document.getElementById("customCoinDisplayNum").textContent = amount.toLocaleString();
+    document.getElementById("customCoinDisplayPrice").style.display = "block";
+    document.getElementById("customCoinDisplayPrice").textContent = formatMoney(selectedPrice);
+    document.getElementById("customTextLabel").style.display = "none";
+
+    document.getElementById("modalCustom").style.display = "none";
+
+    updateUI();
+}
+
+function closeCustom(){
+    document.getElementById("modalCustom").style.display = "none";
+    if(!hasCustomSelected){
+        document.getElementById("btnCustom").classList.remove("selected");
+        document.querySelector(".coin-btn[data-coins='30']").classList.add("selected");
+        selectedCoins = 30;
+        selectedPrice = 0.39;
+        updateUI();
+    }
+}
+
+function openOrderSummary(){
+    const activeName = window.detectedTarget ? window.detectedTarget.name : (document.getElementById("targetName").textContent || "Target Account");
+    document.getElementById("summary-view-user").textContent = activeName;
+    document.getElementById("summaryView").style.display = "flex";
+    updateUI();
+}
+
+function closeSummaryView(){
+    document.getElementById("summaryView").style.display = "none";
+}
+
+function openPaymentMethods(){
+    document.getElementById("paymentMethodsView").style.display = "flex";
+}
+
+function closePaymentMethods(){
+    document.getElementById("paymentMethodsView").style.display = "none";
+}
+
+function openBankSelection(){
+    document.getElementById("bankSelectionView").style.display = "flex";
+}
+
+function closeBankSelection(){
+    document.getElementById("bankSelectionView").style.display = "none";
+}
+
+function selectPaymentMethod(el){
+    const parent = el.parentElement;
+    parent.querySelectorAll(".summary-radio").forEach(r => r.classList.remove("active"));
+    const radio = el.querySelector(".summary-radio");
+    if(radio){
+        radio.classList.add("active");
+    }
+    document.getElementById("paymentMethodsView").style.display = "none";
+}
+
+function selectBank(el){
+    document.querySelectorAll("#bankSelectionView .summary-radio").forEach(r => r.classList.remove("active"));
+    const radio = el.querySelector(".summary-radio");
+    if(radio){
+        radio.classList.add("active");
+    }
+}
+
+function processPayment(){
+    document.getElementById("summaryView").style.display = "none";
+    document.getElementById("paymentMethodsView").style.display = "none";
+    document.getElementById("bankSelectionView").style.display = "none";
+    document.getElementById("modalProcessing").style.display = "flex";
+
+    setTimeout(() => {
+        document.getElementById("modalProcessing").style.display = "none";
+        const activeName = window.detectedTarget ? window.detectedTarget.name : (document.getElementById("targetName").textContent || "Target Account");
+        const activeAvatar = window.detectedTarget ? window.detectedTarget.avatar : (document.getElementById("targetAvatar").src || "");
+        
+        document.getElementById("success-user").textContent = activeName;
+        document.getElementById("success-avatar-img").src = activeAvatar;
+        document.getElementById("success-coins").textContent =
+            selectedCoins.toLocaleString() + " Coins";
+        
+        // Sync followers, following, likes into success modal
+        if (window.detectedTarget) {
+            document.getElementById("successFollowers").textContent = statNumber(window.detectedTarget.followers);
+            document.getElementById("successFollowing").textContent = statNumber(window.detectedTarget.following);
+            document.getElementById("successLikes").textContent = statNumber(window.detectedTarget.likes);
+        } else {
+            document.getElementById("successFollowers").textContent = document.getElementById("targetFollowers").textContent;
+            document.getElementById("successFollowing").textContent = document.getElementById("targetFollowing").textContent;
+            document.getElementById("successLikes").textContent = document.getElementById("targetLikes").textContent;
+        }
+
+        document.getElementById("modalSuccess").style.display = "flex";
+    },1500);
+}
+
+function closeSuccess(){
+    document.getElementById("modalSuccess").style.display = "none";
+}
+
+function addHomeScreen(){
+    alert("Gunakan menu browser \"Add to Home screen\" untuk menambahkan halaman ini.");
+}
+
+(function() {
+    var targetUsernameInput = document.getElementById('targetUsernameInput');
+    var topTargetSpinner = document.getElementById('topTargetSpinner');
+    var targetStatus = document.getElementById('targetStatus');
+    var targetCard = document.getElementById('targetCard');
+    var targetAvatar = document.getElementById('targetAvatar');
+    var summaryAvatarImg = document.getElementById('summary-avatar-img');
+    var targetName = document.getElementById('targetName');
+    var targetUsername = document.getElementById('targetUsername');
+    var targetFollowers = document.getElementById('targetFollowers');
+    var targetFollowing = document.getElementById('targetFollowing');
+    var targetLikes = document.getElementById('targetLikes');
+    var targetBio = document.getElementById('targetBio');
+
+    window.detectedTarget = null;
+    var targetRequestId = 0;
+
+    function statNumber(value) {
+        if (value === null || value === undefined || value === '') return '0';
+        var n = Number(String(value).replace(/,/g, ''));
+        if (!Number.isFinite(n)) return String(value);
+        if (n >= 1000000000) return (n/1000000000).toFixed(1).replace(/\.0$/,'')+'B';
+        if (n >= 1000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
+        if (n >= 1000) return (n/1000).toFixed(1).replace(/\.0$/,'')+'K';
+        return n.toLocaleString('en-US');
+    }
+
+    function pickNested(obj, keys) {
+        if (!obj) return null;
+        for (var i = 0; i < keys.length; i++) {
+            var parts = keys[i].split('.');
+            var curr = obj;
+            var found = true;
+            for (var j = 0; j < parts.length; j++) {
+                if (curr && typeof curr === 'object' && parts[j] in curr) {
+                    curr = curr[parts[j]];
+                } else {
+                    found = false;
+                    break;
+                }
+            }
+            if (found && curr !== undefined && curr !== null && curr !== '') {
+                return curr;
+            }
+        }
+        return null;
+    }
+
+    function extractTikwmUser(raw) {
+        if (!raw || typeof raw !== 'object') throw new Error('Empty API response');
+        if (raw.code !== undefined && Number(raw.code) !== 0) throw new Error(raw.msg || ('API code ' + raw.code));
+        var root = raw.data || raw;
+        var userInfo = root.userInfo || root.user_info || {};
+        var u = userInfo.user || root.user || userInfo || root;
+        var stats = userInfo.stats || root.stats || u.stats || root;
+
+        var username = String(pickNested(u, ['uniqueId', 'unique_id', 'username', 'secUid']) || '').replace(/^@/,'').trim();
+        if (!username) throw new Error('Username not found');
+
+        var followers = pickNested(stats, ['followerCount', 'follower_count', 'followers', 'follower']) ?? 0;
+        var following = pickNested(stats, ['followingCount', 'following_count', 'following']) ?? 0;
+        var likes = pickNested(stats, ['heartCount', 'heart_count', 'totalFavorited', 'digg_count', 'likes', 'heart']) ?? 0;
+
+        return {
+            username: username,
+            name: String(pickNested(u, ['nickname', 'name', 'display_name']) || username),
+            avatar: String(pickNested(u, ['avatarLarger', 'avatarMedium', 'avatarThumb', 'avatar']) || ''),
+            followers: followers,
+            following: following,
+            likes: likes,
+            bio: String(pickNested(u, ['signature', 'bio', 'desc']) || ''),
+            verified: Boolean(pickNested(u, ['verified', 'isVerified']) || false)
+        };
+    }
+
+    function requestTikwmUser(username) {
+        return fetch('https://www.tikwm.com/api/user/info/', {
+            method: 'POST', cache: 'no-store',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: 'unique_id=' + encodeURIComponent(username)
+        }).then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+        }).then(function(t) {
+            return extractTikwmUser(JSON.parse(t));
+        });
+    }
+
+    function normalizeTargetInput(value) {
+        var v = String(value || '').trim();
+        if (!v) return '';
+        v = v.replace(/^https?:\/\/(?:www\.|m\.)?tiktok\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
+        return v.trim();
+    }
+
+    function renderTarget(data) {
+        window.detectedTarget = data;
+        if(targetAvatar) targetAvatar.src = data.avatar || '';
+        if(summaryAvatarImg) summaryAvatarImg.src = data.avatar || '';
+        if(targetName) targetName.textContent = data.name || data.username;
+        if(targetUsername) targetUsername.textContent = '@' + data.username + (data.verified ? ' ✓' : '');
+        if(targetFollowing) targetFollowing.textContent = statNumber(data.following);
+        if(targetFollowers) targetFollowers.textContent = statNumber(data.followers);
+        if(targetLikes) targetLikes.textContent = statNumber(data.likes);
+        if(targetBio) {
+            targetBio.textContent = data.bio || '';
+            targetBio.style.display = data.bio ? 'block' : 'none';
+        }
+        if(targetCard) targetCard.classList.add('show');
+        if(targetStatus) targetStatus.style.display = 'none';
+    }
+
+    function triggerManualSearch() {
+        var username = normalizeTargetInput(targetUsernameInput ? targetUsernameInput.value : '');
+        var requestId = ++targetRequestId;
+        if (!username) {
+            if(targetStatus) {
+                targetStatus.textContent = 'Please enter a username.';
+                targetStatus.style.display = 'block';
+            }
+            return;
+        }
+        if(targetStatus) targetStatus.style.display = 'none';
+        if(topTargetSpinner) topTargetSpinner.classList.add('show');
+        
+        requestTikwmUser(username).then(function(data) {
+            if (requestId !== targetRequestId) return;
+            if(topTargetSpinner) topTargetSpinner.classList.remove('show');
+            renderTarget(data);
+        }).catch(function(err) {
+            if (requestId !== targetRequestId) return;
+            if(topTargetSpinner) topTargetSpinner.classList.remove('show');
+            if(targetCard) targetCard.classList.remove('show');
+            if(targetStatus) {
+                targetStatus.textContent = err.message || 'Failed to detect account.';
+                targetStatus.style.display = 'block';
+            }
+        });
+    }
+
+    window.triggerManualSearch = triggerManualSearch;
+    window.statNumber = statNumber;
+
+    setTimeout(function() {
+        triggerManualSearch();
+    }, 1000);
+})();
+
+updateUI();
+</script>
+
+</body>
+</html>
